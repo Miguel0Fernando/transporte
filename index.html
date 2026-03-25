@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TransAngola — Gestão de Transportes Públicos</title>
+<link rel="stylesheet" href="C:\Users\xilo\Desktop\novo site\bootstrap-5.3.1-dist\css\bootstrap.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<style>
+:root{
+  --r:#C0392B;--rd:#96281B;--rl:#E74C3C;--rx:#fde8e6;
+  --br:#FFFFFF;
+  --bg:#F8F3EC;--bg2:#EDE7DA;--bg3:#DDD5C4;
+  --tx:#1C1008;--txm:#5C4A38;--txl:#8C7B68;
+  --sh:rgba(192,57,43,.18);--sh2:rgba(192,57,43,.08);
+  --gold:#C8940A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--r);border-radius:10px;}
+
+/* ── TOPBAR ── */
+.top-ribbon{background:var(--r);color:var(--br);font-size:.75rem;padding:6px 0;text-align:center;letter-spacing:.04em;}
+.top-ribbon span{margin:0 18px;opacity:.9;}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--br);border-bottom:3px solid var(--r);padding:0;position:sticky;top:0;z-index:1000;box-shadow:0 4px 20px var(--sh2);}
+.navbar-brand{display:flex;align-items:center;gap:12px;padding:12px 0;}
+.brand-logo{width:46px;height:46px;background:var(--r);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;}
+.brand-logo span{display:block;background:var(--br);height:3px;border-radius:2px;}
+.brand-logo span:nth-child(1){width:28px;}
+.brand-logo span:nth-child(2){width:20px;}
+.brand-logo span:nth-child(3){width:24px;}
+.brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--r);letter-spacing:.05em;line-height:1;}
+.brand-name sub{font-family:'Outfit',sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.08em;color:var(--txm);display:block;line-height:1.2;text-transform:uppercase;}
+.navbar-nav .nav-link{font-weight:600;font-size:.9rem;color:var(--tx);padding:22px 16px!important;position:relative;transition:color .2s;text-transform:uppercase;letter-spacing:.04em;}
+.navbar-nav .nav-link::after{content:'';position:absolute;bottom:0;left:16px;right:16px;height:3px;background:var(--r);transform:scaleX(0);transition:transform .25s;}
+.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--r);}
+.navbar-nav .nav-link:hover::after,.navbar-nav .nav-link.active::after{transform:scaleX(1);}
+.nb-btn{background:var(--r);color:var(--br)!important;border-radius:8px;padding:10px 22px!important;margin:10px 0;font-weight:700!important;transition:background .2s,transform .15s;}
+.nb-btn:hover{background:var(--rd)!important;transform:translateY(-1px);}
+.nb-btn::after{display:none!important;}
+
+/* ── HERO ── */
+.hero{position:relative;background:var(--r);overflow:hidden;padding:80px 0 60px;min-height:600px;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;overflow:hidden;}
+.hero-bg .line{position:absolute;background:rgba(255,255,255,.06);border-radius:4px;}
+.hero-bg .line:nth-child(1){width:400px;height:6px;top:30%;left:-50px;transform:rotate(-12deg);}
+.hero-bg .line:nth-child(2){width:600px;height:4px;top:55%;left:20%;transform:rotate(-12deg);}
+.hero-bg .line:nth-child(3){width:300px;height:8px;top:70%;right:-30px;transform:rotate(-12deg);}
+.hero-bg .line:nth-child(4){width:500px;height:3px;top:15%;right:10%;transform:rotate(-12deg);}
+.hero-bg .circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.04);}
+.hero-bg .circle:nth-child(5){width:400px;height:400px;top:-100px;right:-100px;}
+.hero-bg .circle:nth-child(6){width:200px;height:200px;bottom:-50px;left:30%;}
+.hero-content{position:relative;z-index:2;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:30px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,7vw,6rem);color:var(--br);line-height:.95;letter-spacing:.02em;margin-bottom:20px;}
+.hero h1 em{color:var(--bg2);font-style:normal;}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.82);line-height:1.65;max-width:500px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-hero{background:var(--br);color:var(--r);border:none;padding:14px 28px;border-radius:10px;font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(0,0,0,.2);}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.25);}
+.btn-hero-outline{background:transparent;color:var(--br);border:2px solid rgba(255,255,255,.5);padding:13px 26px;border-radius:10px;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:all .2s;}
+.btn-hero-outline:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+
+/* hero stats */
+.hero-stats{display:flex;gap:0;margin-top:44px;flex-wrap:wrap;}
+.hero-stat{padding:16px 28px;border-right:1px solid rgba(255,255,255,.2);text-align:center;}
+.hero-stat:first-child{padding-left:0;}
+.hero-stat:last-child{border-right:none;}
+.hs-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--br);line-height:1;}
+.hs-lbl{font-size:.75rem;color:rgba(255,255,255,.65);font-weight:500;text-transform:uppercase;letter-spacing:.06em;}
+
+/* hero visual */
+.hero-visual{position:relative;z-index:2;}
+.bus-card{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:24px;margin-bottom:14px;}
+.bus-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.bus-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--br);line-height:1;}
+.live-tag{background:rgba(255,255,255,.2);color:var(--br);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:5px;}
+.live-pulse{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.route-bar{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.route-stops{display:flex;align-items:center;gap:0;overflow:hidden;}
+.stop-dot{width:10px;height:10px;border-radius:50%;background:var(--br);flex-shrink:0;}
+.stop-line{flex:1;height:2px;background:rgba(255,255,255,.4);}
+.stop-dot.current{background:var(--bg2);box-shadow:0 0 0 3px rgba(255,255,255,.3);}
+.route-labels{display:flex;justify-content:space-between;margin-top:6px;}
+.rl{font-size:.72rem;color:rgba(255,255,255,.75);font-weight:500;}
+.bus-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+.bm{background:rgba(255,255,255,.1);border-radius:8px;padding:8px;text-align:center;}
+.bm-val{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--br);}
+.bm-lbl{font-size:.65rem;color:rgba(255,255,255,.6);}
+
+/* mini bus list */
+.mini-bus-list{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;}
+.mbl-title{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;}
+.mbl-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mbl-item:last-child{border-bottom:none;}
+.mbl-num{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--br);width:36px;}
+.mbl-info{flex:1;font-size:.78rem;color:rgba(255,255,255,.8);}
+.mbl-status{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;}
+.s-ok{background:rgba(74,222,128,.2);color:#4ade80;}
+.s-atr{background:rgba(250,204,21,.2);color:#facc15;}
+.s-off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);}
+
+/* ── SECTION COMMONS ── */
+.section{padding:80px 0;}
+.section-alt{background:var(--bg2);}
+.sec-label{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--r);margin-bottom:12px;}
+.sec-label::before{content:'';width:24px;height:3px;background:var(--r);border-radius:2px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--tx);line-height:1.0;margin-bottom:14px;letter-spacing:.02em;}
+.sec-title span{color:var(--r);}
+.sec-sub{font-size:.95rem;color:var(--txm);line-height:1.65;max-width:520px;}
+
+/* ── CARDS GENÉRICOS ── */
+.card-base{background:var(--br);border-radius:16px;border:1px solid var(--bg3);box-shadow:0 2px 16px var(--sh2);transition:transform .25s,box-shadow .25s;overflow:hidden;}
+.card-base:hover{transform:translateY(-4px);box-shadow:0 12px 32px var(--sh);}
+.card-pad{padding:24px 26px;}
+
+/* ── FEATURES ── */
+.feat-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;}
+.feat-icon.r{background:var(--rx);color:var(--r);}
+.feat-icon.d{background:var(--bg2);color:var(--txm);}
+.feat-title{font-weight:800;font-size:1.05rem;color:var(--tx);margin-bottom:8px;}
+.feat-text{font-size:.87rem;color:var(--txm);line-height:1.6;}
+
+/* ── LINHAS TABLE ── */
+.linhas-search{background:var(--br);border:1.5px solid var(--bg3);border-radius:12px;padding:10px 16px 10px 42px;font-size:.9rem;width:100%;transition:border-color .2s;}
+.linhas-search:focus{border-color:var(--r);outline:none;box-shadow:0 0 0 3px rgba(192,57,43,.1);}
+.search-wrap{position:relative;}
+.search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--txl);}
+.filter-btn{background:var(--bg);border:1.5px solid var(--bg3);border-radius:10px;padding:9px 16px;font-size:.85rem;font-weight:600;color:var(--txm);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.filter-btn:hover,.filter-btn.active{background:var(--r);color:var(--br);border-color:var(--r);}
+.linha-row{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--bg);cursor:pointer;transition:background .15s;}
+.linha-row:hover{background:var(--bg);}
+.linha-num{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;width:52px;color:var(--br);background:var(--r);border-radius:10px;text-align:center;padding:2px 0;flex-shrink:0;}
+.linha-num.inativa{background:var(--bg3);color:var(--txl);}
+.linha-info{flex:1;}
+.linha-nome{font-weight:700;font-size:.93rem;color:var(--tx);}
+.linha-rota{font-size:.78rem;color:var(--txm);margin-top:2px;}
+.linha-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+.lb{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:6px;}
+.lb-bus{background:var(--rx);color:var(--r);}
+.lb-mini{background:var(--bg2);color:var(--txm);}
+.lb-noite{background:#1e293b;color:#94a3b8;}
+.linha-meta{text-align:right;flex-shrink:0;}
+.lm-veiculos{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--r);line-height:1;}
+.lm-label{font-size:.7rem;color:var(--txl);}
+.status-pill{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:4px;}
+.sp-op{background:rgba(74,222,128,.12);color:#16a34a;}
+.sp-at{background:rgba(250,204,21,.12);color:#b45309;}
+.sp-off{background:var(--bg2);color:var(--txl);}
+
+/* ── MAPA SECTION ── */
+.mapa-container{background:var(--bg2);border-radius:20px;overflow:hidden;border:2px solid var(--bg3);position:relative;height:440px;}
+.mapa-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);}
+.mapa-grid{position:absolute;inset:0;opacity:.4;background-image:linear-gradient(var(--bg3) 1px,transparent 1px),linear-gradient(90deg,var(--bg3) 1px,transparent 1px);background-size:40px 40px;}
+/* map routes */
+.map-svg{position:absolute;inset:0;width:100%;height:100%;}
+.map-stop{cursor:pointer;transition:all .2s;}
+.map-stop circle{transition:r .2s,fill .2s;}
+.map-stop:hover circle{r:10;}
+.map-tooltip{position:absolute;background:var(--tx);color:var(--br);font-size:.75rem;font-weight:600;padding:5px 10px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:10;}
+/* map controls */
+.map-controls{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:8px;}
+.map-btn{width:36px;height:36px;background:var(--br);border:1px solid var(--bg3);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:var(--txm);box-shadow:0 2px 8px var(--sh2);transition:all .2s;}
+.map-btn:hover{background:var(--r);color:var(--br);border-color:var(--r);}
+.map-legend{position:absolute;bottom:16px;left:16px;background:var(--br);border-radius:12px;padding:12px 16px;box-shadow:0 4px 16px var(--sh2);border:1px solid var(--bg3);}
+.ml-title{font-size:.72rem;font-weight:700;color:var(--txm);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.ml-item{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--txm);margin-bottom:4px;}
+.ml-line{width:20px;height:3px;border-radius:2px;}
+
+/* ── FROTAS ── */
+.frota-card{background:var(--br);border-radius:16px;border:1px solid var(--bg3);overflow:hidden;box-shadow:0 2px 14px var(--sh2);transition:transform .2s,box-shadow .2s;}
+.frota-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px var(--sh);}
+.frota-img{height:160px;background:linear-gradient(135deg,var(--r) 0%,var(--rd) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.frota-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,.04) 20px,rgba(255,255,255,.04) 21px);}
+.bus-svg{font-size:5rem;z-index:1;position:relative;}
+.frota-plate{position:absolute;bottom:12px;right:12px;background:var(--br);color:var(--tx);font-family:'Bebas Neue',sans-serif;font-size:.95rem;padding:3px 10px;border-radius:6px;letter-spacing:.08em;}
+.frota-body{padding:18px 20px;}
+.frota-modelo{font-weight:800;font-size:.98rem;color:var(--tx);margin-bottom:3px;}
+.frota-cap{font-size:.8rem;color:var(--txm);}
+.frota-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.fs{background:var(--bg);border-radius:9px;padding:9px;text-align:center;}
+.fs-val{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--r);}
+.fs-lbl{font-size:.65rem;color:var(--txl);}
+.manut-bar{margin-top:12px;}
+.mb-hdr{display:flex;justify-content:space-between;font-size:.77rem;margin-bottom:4px;}
+.mb-hdr span:first-child{color:var(--txm);font-weight:600;}
+.mb-hdr span:last-child{color:var(--r);font-weight:700;}
+.bar-track{background:var(--bg2);border-radius:20px;height:7px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--r),var(--rl));}
+.bar-fill.ok{background:linear-gradient(90deg,#16a34a,#4ade80);}
+.bar-fill.warn{background:linear-gradient(90deg,#b45309,#facc15);}
+
+/* ── HORÁRIOS ── */
+.horario-tabs{display:flex;gap:4px;background:var(--bg2);padding:5px;border-radius:12px;margin-bottom:20px;flex-wrap:wrap;}
+.htab{padding:8px 18px;border-radius:8px;font-size:.84rem;font-weight:600;cursor:pointer;color:var(--txm);transition:all .2s;border:none;background:transparent;}
+.htab:hover{background:rgba(255,255,255,.6);}
+.htab.active{background:var(--r);color:var(--br);}
+.horario-table{width:100%;border-collapse:collapse;}
+.horario-table thead{background:var(--r);}
+.horario-table thead th{color:var(--br);font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:11px 16px;border:none;}
+.horario-table tbody tr{border-bottom:1px solid var(--bg2);transition:background .15s;}
+.horario-table tbody tr:hover{background:var(--bg);}
+.horario-table tbody td{padding:11px 16px;font-size:.86rem;vertical-align:middle;}
+.hora-chip{display:inline-flex;align-items:center;background:var(--rx);color:var(--r);font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:6px;}
+
+/* ── ESTATÍSTICAS ── */
+.stats-hero{background:var(--r);border-radius:20px;padding:48px;position:relative;overflow:hidden;}
+.stats-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.06);}
+.stats-hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04);}
+.stat-big{position:relative;z-index:1;text-align:center;padding:20px 16px;}
+.stat-big-num{font-family:'Bebas Neue',sans-serif;font-size:3.8rem;color:var(--br);line-height:1;}
+.stat-big-lbl{font-size:.82rem;color:rgba(255,255,255,.75);font-weight:500;text-transform:uppercase;letter-spacing:.07em;margin-top:4px;}
+.stat-big-chg{font-size:.76rem;font-weight:700;margin-top:6px;}
+.chg-up{color:#4ade80;}
+.chg-dn{color:#fca5a5;}
+.stat-divider{width:1px;background:rgba(255,255,255,.2);margin:20px 0;}
+
+/* ── OCORRÊNCIAS ── */
+.ocor-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--bg2);}
+.ocor-item:last-child{border-bottom:none;}
+.ocor-icon{width:40px;height:40px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.oi-r{background:var(--rx);color:var(--r);}
+.oi-y{background:rgba(250,204,21,.12);color:#b45309;}
+.oi-g{background:rgba(74,222,128,.1);color:#16a34a;}
+.oi-b{background:rgba(99,102,241,.1);color:#4f46e5;}
+.ocor-ttl{font-weight:700;font-size:.9rem;color:var(--tx);}
+.ocor-sub{font-size:.78rem;color:var(--txm);margin-top:2px;}
+.ocor-time{font-size:.72rem;color:var(--txl);margin-top:4px;}
+.ocor-badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;}
+.ob-crit{background:var(--rx);color:var(--r);}
+.ob-med{background:rgba(250,204,21,.15);color:#b45309;}
+.ob-low{background:rgba(74,222,128,.12);color:#16a34a;}
+.ob-info{background:rgba(99,102,241,.1);color:#4f46e5;}
+
+/* ── PAINEL GRÁFICO ── */
+.chart-bar-h{display:flex;align-items:flex-end;gap:5px;height:100px;}
+.cb{flex:1;border-radius:5px 5px 0 0;background:var(--r);opacity:.7;cursor:pointer;transition:opacity .2s,transform .2s;}
+.cb:hover{opacity:1;transform:scaleY(1.05);transform-origin:bottom;}
+.cb.hl{opacity:1;background:var(--r);}
+
+/* ── PASSAGEIROS ── */
+.pass-chart{display:flex;align-items:flex-end;gap:3px;height:80px;}
+.pc{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--r),var(--rl));opacity:.65;cursor:pointer;transition:opacity .2s;}
+.pc:hover{opacity:1;}
+
+/* ── FOOTER ── */
+footer{background:var(--tx);color:var(--br);padding:64px 0 0;}
+.footer-brand h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--br);letter-spacing:.05em;}
+.footer-brand p{font-size:.86rem;color:rgba(255,255,255,.55);line-height:1.65;margin-top:8px;max-width:280px;}
+.footer-title{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px;}
+.footer-links{list-style:none;padding:0;}
+.footer-links li{margin-bottom:9px;}
+.footer-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.87rem;transition:color .2s;}
+.footer-links a:hover{color:var(--br);}
+.footer-bottom{margin-top:48px;border-top:1px solid rgba(255,255,255,.08);padding:18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.4);}
+.social-links{display:flex;gap:10px;}
+.sl{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);cursor:pointer;transition:all .2s;font-size:.9rem;}
+.sl:hover{background:var(--r);color:var(--br);}
+
+/* ── BOTÕES ── */
+.btn-r{background:var(--r);color:var(--br);border:none;border-radius:10px;padding:11px 22px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:background .2s,transform .15s;}
+.btn-r:hover{background:var(--rd);transform:translateY(-1px);}
+.btn-outline-r{background:transparent;color:var(--r);border:2px solid var(--r);border-radius:10px;padding:10px 20px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:all .2s;}
+.btn-outline-r:hover{background:var(--r);color:var(--br);}
+
+/* ── MODAL ── */
+.modal-content{border-radius:18px;border:1px solid var(--bg3);box-shadow:0 20px 60px rgba(0,0,0,.15);}
+.modal-header{background:var(--r);border-radius:18px 18px 0 0;padding:18px 24px;border-bottom:none;}
+.modal-title{font-family:'Bebas Neue',sans-serif;color:var(--br);font-size:1.4rem;letter-spacing:.04em;}
+.btn-close{filter:invert(1) brightness(2);}
+.modal-body{padding:24px;background:var(--bg);}
+.modal-footer{background:var(--bg);border-top:1px solid var(--bg3);border-radius:0 0 18px 18px;padding:14px 24px;}
+
+/* ── TOAST ── */
+.toast-container{z-index:9999;}
+.toast{border-radius:12px;border:none;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:280px;}
+.toast-r{background:var(--r);} .toast-r .toast-body{color:var(--br);font-weight:600;}
+.toast-g{background:#16a34a;} .toast-g .toast-body{color:var(--br);font-weight:600;}
+.toast-y{background:#b45309;} .toast-y .toast-body{color:var(--br);font-weight:600;}
+
+/* ── TICKET WIDGET ── */
+.ticket{background:var(--br);border-radius:16px;border:2px dashed var(--bg3);padding:24px;position:relative;overflow:hidden;}
+.ticket::before,.ticket::after{content:'';position:absolute;width:24px;height:24px;border-radius:50%;background:var(--bg);top:50%;margin-top:-12px;}
+.ticket::before{left:-12px;}
+.ticket::after{right:-12px;}
+.ticket-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--r);line-height:1;}
+.ticket-route{font-weight:800;font-size:1rem;color:var(--tx);}
+.ticket-detail{font-size:.8rem;color:var(--txm);margin-top:4px;}
+.ticket-barcode{height:48px;background:repeating-linear-gradient(90deg,var(--tx) 0,var(--tx) 3px,transparent 3px,transparent 6px);margin-top:16px;border-radius:3px;opacity:.15;}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(20px);animation:fadeUp .55s ease forwards;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+.d1{animation-delay:.08s;}.d2{animation-delay:.16s;}.d3{animation-delay:.24s;}.d4{animation-delay:.32s;}.d5{animation-delay:.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:991px){
+  .hero{padding:50px 0 40px;}
+  .hero-visual{margin-top:36px;}
+  .stats-hero{padding:30px 20px;}
+  .hero-stats{gap:0;}
+  .hero-stat{padding:12px 16px;}
+}
+@media(max-width:767px){
+  .hero h1{font-size:3rem;}
+  .kanban{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP RIBBON -->
+<div class="top-ribbon">
+  <span><i class="bi bi-telephone-fill me-1"></i> +244 222 000 000</span>
+  <span><i class="bi bi-clock-fill me-1"></i> Operação: 05h00 – 23h00</span>
+  <span><i class="bi bi-geo-alt-fill me-1"></i> Luanda, Angola</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <div class="brand-logo">
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <div class="brand-name">TransAngola<sub>Gestão de Transportes</sub></div>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#linhas">Linhas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#frota">Frota</a></li>
+        <li class="nav-item"><a class="nav-link" href="#horarios">Horários</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mapa">Mapa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ocorrencias">Ocorrências</a></li>
+        <li class="nav-item ms-2"><a class="nav-link nb-btn" href="#" onclick="openModal()">
+          <i class="bi bi-shield-lock-fill me-1"></i> Painel Admin
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+    <div class="circle"></div><div class="circle"></div>
+  </div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-eyebrow"><i class="bi bi-broadcast"></i> Sistema em operação ao vivo</div>
+        <h1>GESTÃO<br/>INTELIGENTE<br/>DE <em>TRANSPORTE</em></h1>
+        <p>Plataforma integrada de monitoramento, gestão de frotas e controlo operacional dos transportes públicos de Luanda.</p>
+        <div class="hero-actions">
+          <button class="btn-hero" onclick="document.getElementById('linhas').scrollIntoView({behavior:'smooth'})">
+            <i class="bi bi-bus-front-fill"></i> Ver Linhas Activas
+          </button>
+          <button class="btn-hero-outline" onclick="document.getElementById('mapa').scrollIntoView({behavior:'smooth'})">
+            <i class="bi bi-map"></i> Abrir Mapa
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hs-num" id="cnt-linhas">48</div><div class="hs-lbl">Linhas</div></div>
+          <div class="hero-stat"><div class="hs-num" id="cnt-veic">312</div><div class="hs-lbl">Veículos</div></div>
+          <div class="hero-stat"><div class="hs-num">1.4M</div><div class="hs-lbl">Passag./dia</div></div>
+          <div class="hero-stat"><div class="hs-num">94%</div><div class="hs-lbl">Pontualidade</div></div>
+        </div>
+      </div>
+      <div class="col-lg-6 hero-visual mt-4 mt-lg-0">
+        <div class="bus-card fade-up">
+          <div class="bus-card-header">
+            <div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.65);font-weight:600;text-transform:uppercase;letter-spacing:.06em;">Linha em Operação</div>
+              <div class="bus-num">112 — Cacuaco / Mutamba</div>
+            </div>
+            <span class="live-tag"><span class="live-pulse"></span> AO VIVO</span>
+          </div>
+          <div class="route-bar">
+            <div class="route-stops">
+              <div class="stop-dot"></div>
+              <div class="stop-line"></div>
+              <div class="stop-dot"></div>
+              <div class="stop-line"></div>
+              <div class="stop-dot current"></div>
+              <div class="stop-line"></div>
+              <div class="stop-dot"></div>
+              <div class="stop-line"></div>
+              <div class="stop-dot"></div>
+            </div>
+            <div class="route-labels">
+              <span class="rl">Cacuaco</span>
+              <span class="rl" style="color:var(--bg2);font-weight:700;">● Km 12</span>
+              <span class="rl">Mutamba</span>
+            </div>
+          </div>
+          <div class="bus-metrics">
+            <div class="bm"><div class="bm-val">42 km/h</div><div class="bm-lbl">Velocidade</div></div>
+            <div class="bm"><div class="bm-val">8 min</div><div class="bm-lbl">Próx. paragem</div></div>
+            <div class="bm"><div class="bm-val">78%</div><div class="bm-lbl">Capacidade</div></div>
+          </div>
+        </div>
+        <div class="mini-bus-list fade-up d2">
+          <div class="mbl-title"><i class="bi bi-broadcast me-1"></i> Veículos em Tempo Real</div>
+          <div class="mbl-item"><div class="mbl-num">105</div><div class="mbl-info">Kilamba → Viana<br/><span style="font-size:.7rem;color:rgba(255,255,255,.5);">Em rota · ETA 5 min</span></div><span class="mbl-status s-ok">Em Serviço</span></div>
+          <div class="mbl-item"><div class="mbl-num">238</div><div class="mbl-info">Sambizanga → Ingombota<br/><span style="font-size:.7rem;color:rgba(255,255,255,.5);">Em rota · ETA 12 min</span></div><span class="mbl-status s-ok">Em Serviço</span></div>
+          <div class="mbl-item"><div class="mbl-num">071</div><div class="mbl-info">Talatona → Centro<br/><span style="font-size:.7rem;color:rgba(255,255,255,.5);">Atraso de 8 min</span></div><span class="mbl-status s-atr">Atrasado</span></div>
+          <div class="mbl-item"><div class="mbl-num">300</div><div class="mbl-info">Benfica → Viana<br/><span style="font-size:.7rem;color:rgba(255,255,255,.5);">Em manutenção</span></div><span class="mbl-status s-off">Inativo</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-label mx-auto d-inline-flex">Funcionalidades</div>
+      <h2 class="sec-title">TUDO O QUE PRECISA<br/>PARA <span>GERIR MELHOR</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="card-base card-pad h-100">
+          <div class="feat-icon r"><i class="bi bi-map-fill"></i></div>
+          <div class="feat-title">Rastreamento em Tempo Real</div>
+          <div class="feat-text">Monitorize a posição GPS de cada veículo da frota em tempo real. Alertas automáticos de desvios e atrasos.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up d1">
+        <div class="card-base card-pad h-100">
+          <div class="feat-icon r"><i class="bi bi-calendar2-week-fill"></i></div>
+          <div class="feat-title">Gestão de Horários</div>
+          <div class="feat-text">Crie, edite e publique horários para todas as linhas. Gestão de turnos e escalas dos motoristas integrada.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up d2">
+        <div class="card-base card-pad h-100">
+          <div class="feat-icon r"><i class="bi bi-bar-chart-line-fill"></i></div>
+          <div class="feat-title">Relatórios & Analytics</div>
+          <div class="feat-text">Dashboard com KPIs operacionais, afluência por linha, índices de pontualidade e consumo de combustível.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up d3">
+        <div class="card-base card-pad h-100">
+          <div class="feat-icon d"><i class="bi bi-tools"></i></div>
+          <div class="feat-title">Gestão de Manutenção</div>
+          <div class="feat-text">Controlo de revisões, alertas de manutenção preventiva e histórico completo de intervenções por veículo.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up d4">
+        <div class="card-base card-pad h-100">
+          <div class="feat-icon d"><i class="bi bi-people-fill"></i></div>
+          <div class="feat-title">Gestão de Passageiros</div>
+          <div class="feat-text">Contagem automática de passageiros, análise de afluência por horário e densidade por paragem.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up d5">
+        <div class="card-base card-pad h-100">
+          <div class="feat-icon d"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div class="feat-title">Central de Ocorrências</div>
+          <div class="feat-text">Registo e acompanhamento de incidentes, avarias e reclamações com fluxo de resolução integrado.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ESTATÍSTICAS ══ -->
+<section class="section section-alt" id="estatisticas">
+  <div class="container">
+    <div class="stats-hero">
+      <div class="row g-0 align-items-center">
+        <div class="col-12 mb-4">
+          <div class="sec-label" style="color:rgba(255,255,255,.7);">Desempenho Operacional</div>
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:#fff;letter-spacing:.04em;margin:0;">NÚMEROS QUE FAZEM A DIFERENÇA</h2>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-big">
+            <div class="stat-big-num" id="s1">48</div>
+            <div class="stat-big-lbl">Linhas Activas</div>
+            <div class="stat-big-chg chg-up"><i class="bi bi-arrow-up-short"></i> +4 este mês</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-big">
+            <div class="stat-big-num" id="s2">312</div>
+            <div class="stat-big-lbl">Veículos na Frota</div>
+            <div class="stat-big-chg chg-up"><i class="bi bi-arrow-up-short"></i> +12 este ano</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-big">
+            <div class="stat-big-num" id="s3">1.4M</div>
+            <div class="stat-big-lbl">Passageiros/dia</div>
+            <div class="stat-big-chg chg-up"><i class="bi bi-arrow-up-short"></i> +8%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-big">
+            <div class="stat-big-num" id="s4">94%</div>
+            <div class="stat-big-lbl">Pontualidade</div>
+            <div class="stat-big-chg chg-dn"><i class="bi bi-arrow-down-short"></i> -1% vs mês ant.</div>
+          </div>
+        </div>
+      </div>
+      <!-- mini chart de passageiros -->
+      <div class="row g-3 mt-2">
+        <div class="col-12">
+          <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span style="font-size:.82rem;font-weight:700;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.07em;">Passageiros — Últimos 14 Dias</span>
+              <span style="font-size:.75rem;color:rgba(255,255,255,.5)">Jun 2025</span>
+            </div>
+            <div class="pass-chart" id="pass-chart"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;" id="pass-labels"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LINHAS ══ -->
+<section class="section" id="linhas">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-6">
+        <div class="sec-label">Rede de Linhas</div>
+        <h2 class="sec-title">LINHAS <span>OPERACIONAIS</span></h2>
+        <p class="sec-sub">Consulte todas as linhas, percursos, frequências e estado operacional em tempo real.</p>
+      </div>
+      <div class="col-lg-6 mt-3 mt-lg-0">
+        <div class="d-flex gap-2 flex-wrap">
+          <div class="search-wrap flex-grow-1">
+            <i class="bi bi-search"></i>
+            <input class="linhas-search" type="text" placeholder="Pesquisar linha ou destino…" id="linha-search" oninput="filterLinhas()"/>
+          </div>
+          <button class="filter-btn active" onclick="filterStatus('todos',this)">Todos</button>
+          <button class="filter-btn" onclick="filterStatus('operacional',this)">Activas</button>
+          <button class="filter-btn" onclick="filterStatus('atraso',this)">Atraso</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-base overflow-hidden" id="linhas-container">
+      <div id="linhas-list"></div>
+    </div>
+    <div class="text-center mt-4">
+      <button class="btn-outline-r" onclick="showToast('Carregando todas as linhas…','y')"><i class="bi bi-grid-3x3-gap"></i> Ver Todas as Linhas</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAPA ══ -->
+<section class="section section-alt" id="mapa">
+  <div class="container">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-6">
+        <div class="sec-label">Monitoramento</div>
+        <h2 class="sec-title">MAPA DA <span>REDE</span></h2>
+      </div>
+      <div class="col-md-6 text-md-end mt-2 mt-md-0">
+        <button class="btn-r me-2" onclick="showToast('Actualizando posições…','g')"><i class="bi bi-arrow-clockwise"></i> Actualizar</button>
+        <button class="btn-outline-r" onclick="showToast('Abrindo mapa completo…','y')"><i class="bi bi-fullscreen"></i> Expandir</button>
+      </div>
+    </div>
+    <div class="mapa-container">
+      <div class="mapa-grid"></div>
+      <!-- SVG Map -->
+      <svg class="map-svg" viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+        <!-- Routes -->
+        <path d="M 100 220 Q 200 180 320 200 Q 420 215 520 190 Q 620 170 700 200" stroke="#C0392B" stroke-width="3" fill="none" stroke-dasharray="none" opacity="0.8"/>
+        <path d="M 80 300 Q 180 280 280 290 Q 380 300 500 270 Q 600 250 720 280" stroke="#E74C3C" stroke-width="2.5" fill="none" opacity="0.6"/>
+        <path d="M 150 120 Q 250 140 350 130 Q 450 120 550 140 Q 640 160 680 130" stroke="#96281B" stroke-width="2" fill="none" opacity="0.5"/>
+        <path d="M 120 360 Q 220 340 320 350 Q 440 360 560 330 Q 660 310 760 350" stroke="#C0392B" stroke-width="2" fill="none" opacity="0.4" stroke-dasharray="8 4"/>
+        <!-- Stops -->
+        <g class="map-stop" onclick="mapStopClick('Terminal Cacuaco')">
+          <circle cx="100" cy="220" r="8" fill="#C0392B" stroke="white" stroke-width="2"/>
+          <text x="100" y="244" text-anchor="middle" fill="#5C4A38" font-size="9" font-family="Outfit" font-weight="600">Cacuaco</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Km 12')">
+          <circle cx="220" cy="195" r="6" fill="#E74C3C" stroke="white" stroke-width="2"/>
+          <text x="220" y="217" text-anchor="middle" fill="#5C4A38" font-size="8" font-family="Outfit">Km 12</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Viana')">
+          <circle cx="320" cy="200" r="7" fill="#C0392B" stroke="white" stroke-width="2"/>
+          <text x="320" y="222" text-anchor="middle" fill="#5C4A38" font-size="9" font-family="Outfit" font-weight="600">Viana</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Kilamba')">
+          <circle cx="420" cy="215" r="6" fill="#E74C3C" stroke="white" stroke-width="2"/>
+          <text x="420" y="237" text-anchor="middle" fill="#5C4A38" font-size="8" font-family="Outfit">Kilamba</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Talatona')">
+          <circle cx="520" cy="190" r="7" fill="#C0392B" stroke="white" stroke-width="2"/>
+          <text x="520" y="212" text-anchor="middle" fill="#5C4A38" font-size="9" font-family="Outfit" font-weight="600">Talatona</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Terminal Mutamba')">
+          <circle cx="700" cy="200" r="10" fill="#96281B" stroke="white" stroke-width="3"/>
+          <text x="700" y="224" text-anchor="middle" fill="#5C4A38" font-size="9" font-family="Outfit" font-weight="700">Mutamba</text>
+        </g>
+        <!-- Bus icons (animated) -->
+        <g id="bus-anim-1">
+          <circle cx="270" cy="197" r="10" fill="#C0392B" opacity="0.9"/>
+          <text x="270" y="201" text-anchor="middle" fill="white" font-size="9">🚌</text>
+        </g>
+        <g id="bus-anim-2">
+          <circle cx="460" cy="212" r="10" fill="#96281B" opacity="0.9"/>
+          <text x="460" y="216" text-anchor="middle" fill="white" font-size="9">🚌</text>
+        </g>
+        <g id="bus-anim-3">
+          <circle cx="380" cy="288" r="9" fill="#C0392B" opacity="0.8"/>
+          <text x="380" y="292" text-anchor="middle" fill="white" font-size="9">🚌</text>
+        </g>
+        <!-- Second route stops -->
+        <g class="map-stop" onclick="mapStopClick('Sambizanga')">
+          <circle cx="80" cy="300" r="6" fill="#E74C3C" stroke="white" stroke-width="2"/>
+          <text x="80" y="322" text-anchor="middle" fill="#5C4A38" font-size="8" font-family="Outfit">Sambizanga</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Benfica')">
+          <circle cx="280" cy="290" r="6" fill="#E74C3C" stroke="white" stroke-width="2"/>
+          <text x="280" y="312" text-anchor="middle" fill="#5C4A38" font-size="8" font-family="Outfit">Benfica</text>
+        </g>
+        <g class="map-stop" onclick="mapStopClick('Ingombota / Centro')">
+          <circle cx="620" cy="250" r="8" fill="#C0392B" stroke="white" stroke-width="2"/>
+          <text x="620" y="272" text-anchor="middle" fill="#5C4A38" font-size="9" font-family="Outfit" font-weight="600">Centro</text>
+        </g>
+      </svg>
+      <!-- Controls -->
+      <div class="map-controls">
+        <div class="map-btn" title="Aproximar"><i class="bi bi-plus-lg"></i></div>
+        <div class="map-btn" title="Afastar"><i class="bi bi-dash-lg"></i></div>
+        <div class="map-btn" title="Centrar"><i class="bi bi-crosshair2"></i></div>
+        <div class="map-btn" title="Camadas"><i class="bi bi-layers-fill"></i></div>
+      </div>
+      <!-- Legend -->
+      <div class="map-legend">
+        <div class="ml-title">Legenda</div>
+        <div class="ml-item"><div class="ml-line" style="background:#C0392B"></div>Linha Principal</div>
+        <div class="ml-item"><div class="ml-line" style="background:#E74C3C"></div>Linha Secundária</div>
+        <div class="ml-item"><div class="ml-line" style="background:#96281B;border-top:2px dashed #96281B;height:0"></div>Linha Nocturna</div>
+        <div class="ml-item"><div style="width:12px;height:12px;border-radius:50%;background:#C0392B;flex-shrink:0;"></div>Paragem</div>
+        <div class="ml-item"><div style="width:12px;height:12px;border-radius:50%;background:#96281B;flex-shrink:0;"></div>Terminal</div>
+      </div>
+      <!-- Live counter -->
+      <div style="position:absolute;top:16px;left:16px;background:rgba(192,57,43,.95);backdrop-filter:blur(8px);border-radius:12px;padding:10px 16px;color:#fff;">
+        <div style="font-size:.7rem;opacity:.75;text-transform:uppercase;letter-spacing:.06em;font-weight:600;">Veículos Activos</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;" id="live-count">247</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FROTA ══ -->
+<section class="section" id="frota">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-md-6">
+        <div class="sec-label">Gestão de Frota</div>
+        <h2 class="sec-title">NOSSA <span>FROTA</span></h2>
+        <p class="sec-sub">Acompanhe o estado, manutenção e desempenho de cada veículo da frota.</p>
+      </div>
+      <div class="col-md-6 text-md-end mt-2 mt-md-0">
+        <button class="btn-r" onclick="showToast('Adicionando novo veículo…','g')"><i class="bi bi-plus-lg"></i> Adicionar Veículo</button>
+      </div>
+    </div>
+    <div class="row g-4" id="frota-cards"></div>
+    <div class="text-center mt-4">
+      <button class="btn-outline-r" onclick="showToast('Carregando frota completa…','y')"><i class="bi bi-truck-front-fill"></i> Ver Frota Completa (312 Veículos)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HORÁRIOS ══ -->
+<section class="section section-alt" id="horarios">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-md-7">
+        <div class="sec-label">Horários</div>
+        <h2 class="sec-title">CONSULTAR <span>HORÁRIOS</span></h2>
+        <p class="sec-sub">Horários actualizados para todas as linhas. Filtre por dia da semana e tipo de serviço.</p>
+      </div>
+      <div class="col-md-5 text-md-end mt-2 mt-md-0">
+        <button class="btn-r" onclick="showToast('Exportando horários em PDF…','g')"><i class="bi bi-file-pdf-fill"></i> Exportar PDF</button>
+      </div>
+    </div>
+    <div class="card-base overflow-hidden">
+      <div class="card-pad pb-0">
+        <div class="horario-tabs" id="htabs">
+          <button class="htab active" onclick="setHTab('Segunda',this)">Segunda</button>
+          <button class="htab" onclick="setHTab('Terça',this)">Terça</button>
+          <button class="htab" onclick="setHTab('Quarta',this)">Quarta</button>
+          <button class="htab" onclick="setHTab('Quinta',this)">Quinta</button>
+          <button class="htab" onclick="setHTab('Sexta',this)">Sexta</button>
+          <button class="htab" onclick="setHTab('Sábado',this)">Sábado</button>
+          <button class="htab" onclick="setHTab('Domingo',this)">Domingo</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="horario-table" id="horario-table">
+          <thead>
+            <tr><th>Linha</th><th>Percurso</th><th>1ª Saída</th><th>Frequência</th><th>Última Saída</th><th>Estado</th><th>Veículos</th></tr>
+          </thead>
+          <tbody id="horario-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OCORRÊNCIAS ══ -->
+<section class="section" id="ocorrencias">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="sec-label">Central de Ocorrências</div>
+        <h2 class="sec-title">OCORRÊNCIAS <span>RECENTES</span></h2>
+        <div class="card-base card-pad mt-3" id="ocor-list"></div>
+        <button class="btn-outline-r mt-3" onclick="showToast('Abrindo todas as ocorrências…','y')"><i class="bi bi-list-ul"></i> Ver Todas</button>
+      </div>
+      <div class="col-lg-5">
+        <div class="sec-label">Ticket Rápido</div>
+        <h2 class="sec-title" style="font-size:1.8rem">REGISTAR <span>OCORRÊNCIA</span></h2>
+        <div class="card-base card-pad mt-3">
+          <div class="mb-3">
+            <label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Tipo de Ocorrência</label>
+            <select class="form-select" style="border:1.5px solid var(--bg3);border-radius:10px;font-size:.87rem;padding:9px 13px;" id="ocor-tipo">
+              <option>Avaria Mecânica</option>
+              <option>Acidente de Trânsito</option>
+              <option>Atraso Excessivo</option>
+              <option>Reclamação de Passageiro</option>
+              <option>Infração do Condutor</option>
+              <option>Problema com Bilhetagem</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Linha / Veículo</label>
+            <input class="form-control" style="border:1.5px solid var(--bg3);border-radius:10px;font-size:.87rem;padding:9px 13px;" placeholder="Ex.: Linha 112 · Veículo LD-84-32-AB" id="ocor-veiculo"/>
+          </div>
+          <div class="mb-3">
+            <label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Descrição</label>
+            <textarea class="form-control" style="border:1.5px solid var(--bg3);border-radius:10px;font-size:.87rem;padding:9px 13px;min-height:90px;resize:vertical;" placeholder="Descreva a ocorrência em detalhe…" id="ocor-desc"></textarea>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Prioridade</label>
+              <select class="form-select" style="border:1.5px solid var(--bg3);border-radius:10px;font-size:.87rem;padding:9px 13px;">
+                <option>Crítica</option><option>Média</option><option>Baixa</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Localização</label>
+              <input class="form-control" style="border:1.5px solid var(--bg3);border-radius:10px;font-size:.87rem;padding:9px 13px;" placeholder="Paragem / Km…"/>
+            </div>
+          </div>
+          <button class="btn-r w-100" onclick="registarOcorrencia()"><i class="bi bi-send-fill"></i> Registar Ocorrência</button>
+        </div>
+        <!-- Ticket preview -->
+        <div class="ticket mt-3" id="ticket-preview" style="display:none">
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--txl);margin-bottom:6px;">Ticket Gerado</div>
+          <div class="ticket-num" id="ticket-num">#OCR-0001</div>
+          <div class="ticket-route" id="ticket-route">Avaria Mecânica — Linha 112</div>
+          <div class="ticket-detail" id="ticket-detail">Registado às 14:35 · Em análise</div>
+          <div class="ticket-barcode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section style="background:var(--r);padding:60px 0;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:#fff;letter-spacing:.04em;margin-bottom:10px;">MODERNIZE A GESTÃO DOS<br/>SEUS TRANSPORTES HOJE</h2>
+        <p style="color:rgba(255,255,255,.8);font-size:.95rem;margin:0;">Plataforma completa, integrada e em tempo real. Contacte-nos para uma demonstração gratuita.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <button class="btn-hero" onclick="openModal()"><i class="bi bi-play-circle-fill"></i> Ver Demonstração</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="row g-4 pb-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <h2><i class="bi bi-bus-front-fill" style="color:var(--r)"></i> TransAngola</h2>
+          <p>Sistema integrado de gestão de transportes públicos. Conectando Luanda com eficiência e modernidade.</p>
+        </div>
+        <div class="social-links mt-3">
+          <div class="sl"><i class="bi bi-facebook"></i></div>
+          <div class="sl"><i class="bi bi-twitter-x"></i></div>
+          <div class="sl"><i class="bi bi-instagram"></i></div>
+          <div class="sl"><i class="bi bi-linkedin"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Sistema</div>
+        <ul class="footer-links">
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">Linhas</a></li>
+          <li><a href="#">Frota</a></li>
+          <li><a href="#">Horários</a></li>
+          <li><a href="#">Ocorrências</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Relatórios</div>
+        <ul class="footer-links">
+          <li><a href="#">Pontualidade</a></li>
+          <li><a href="#">Afluência</a></li>
+          <li><a href="#">Manutenção</a></li>
+          <li><a href="#">Financeiro</a></li>
+          <li><a href="#">Exportar Dados</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Suporte</div>
+        <ul class="footer-links">
+          <li><a href="#">Documentação</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Treinamento</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="#">+244 222 000 000</a></li>
+          <li><a href="#">info@transangola.ao</a></li>
+          <li><a href="#">Luanda, Angola</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <p>© 2025 TransAngola · Todos os direitos reservados</p>
+      <p>Desenvolvido para Luanda, Angola 🇦🇴</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ MODAL LOGIN ══ -->
+<div class="modal fade" id="modal-login" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-shield-lock-fill me-2"></i>Acesso ao Painel Administrativo</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Utilizador</label><input class="form-control" style="border:1.5px solid var(--bg3);border-radius:10px;" placeholder="admin@transangola.ao"/></div>
+        <div class="mb-3"><label style="font-size:.82rem;font-weight:700;color:var(--txm);margin-bottom:5px;display:block">Palavra-passe</label><input type="password" class="form-control" style="border:1.5px solid var(--bg3);border-radius:10px;" placeholder="••••••••"/></div>
+        <div class="form-check mb-2"><input class="form-check-input" type="checkbox"/><label class="form-check-label" style="font-size:.85rem">Manter sessão iniciada</label></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline-r btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn-r" onclick="doLogin()"><i class="bi bi-box-arrow-in-right"></i> Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="main-toast" class="toast align-items-center" role="alert">
+    <div class="d-flex"><div class="toast-body" id="toast-msg"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+  </div>
+</div>
+<script src="/bootstrap-5.3.1-dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ════ DATA ════ */
+const linhasData=[
+  {num:'105',nome:'Kilamba — Viana — Patriota',rota:'Kilamba › Cazenga › Viana › Patriota',tipo:['bus'],status:'operacional',veiculos:18,views:8420},
+  {num:'112',nome:'Cacuaco — Mutamba',rota:'Cacuaco › Km 12 › Zango › Mutamba',tipo:['bus'],status:'operacional',veiculos:22,views:12100},
+  {num:'071',nome:'Talatona — Centro — Ingombota',rota:'Talatona › Benfica › Rocha Pinto › Centro',tipo:['mini'],status:'atraso',veiculos:12,views:6300},
+  {num:'238',nome:'Sambizanga — Ingombota',rota:'Sambizanga › Rangel › Ingombota',tipo:['bus','noite'],status:'operacional',veiculos:9,views:4800},
+  {num:'300',nome:'Benfica — Viana (Expresso)',rota:'Benfica › Capolo › Viana',tipo:['bus'],status:'inativo',veiculos:0,views:2100},
+  {num:'155',nome:'Luanda Sul — Centralidade',rota:'Luanda Sul › Camama › Centralidade do Kilamba',tipo:['mini'],status:'operacional',veiculos:14,views:7600},
+  {num:'042',nome:'Ilha de Luanda — Centro',rota:'Mussulo › Ilha › Marginal › Centro',tipo:['bus'],status:'operacional',veiculos:8,views:5200},
+  {num:'089',nome:'Viana — Aeroporto',rota:'Viana › Km 30 › Aeroporto 4 de Fevereiro',tipo:['bus'],status:'atraso',veiculos:6,views:3900},
+];
+
+const frotaData=[
+  {placa:'LD-84-32-AB',modelo:'Yutong ZK6126HGE',tipo:'Autocarro Articulado',cap:120,km:48200,manut:82,linha:'112',status:'ativo'},
+  {placa:'LD-12-88-CD',modelo:'Zhongtong LCK6180HG',tipo:'Autocarro Standard',cap:90,km:72100,manut:45,linha:'105',status:'ativo'},
+  {placa:'LD-55-21-EF',modelo:'King Long XMQ6900',tipo:'Mini-autocarro',cap:40,km:31500,manut:91,linha:'071',status:'ativo'},
+  {placa:'LD-33-77-GH',modelo:'Yutong ZK6852HG',tipo:'Autocarro Standard',cap:90,km:95300,manut:28,linha:'—',status:'manutencao'},
+];
+
+const horariosData={
+  Segunda:[
+    {linha:'112',rota:'Cacuaco → Mutamba',primeira:'05:00',freq:'15 min',ultima:'22:30',status:'operacional',veic:22},
+    {linha:'105',rota:'Kilamba → Patriota',primeira:'05:15',freq:'20 min',ultima:'22:00',status:'operacional',veic:18},
+    {linha:'071',rota:'Talatona → Centro',primeira:'05:30',freq:'25 min',ultima:'21:30',status:'atraso',veic:12},
+    {linha:'238',rota:'Sambizanga → Ingombota',primeira:'06:00',freq:'30 min',ultima:'22:00',status:'operacional',veic:9},
+    {linha:'042',rota:'Ilha → Centro',primeira:'06:30',freq:'40 min',ultima:'21:00',status:'operacional',veic:8},
+  ],
+  Sábado:[
+    {linha:'112',rota:'Cacuaco → Mutamba',primeira:'06:00',freq:'20 min',ultima:'21:00',status:'operacional',veic:18},
+    {linha:'105',rota:'Kilamba → Patriota',primeira:'06:30',freq:'30 min',ultima:'20:30',status:'operacional',veic:14},
+    {linha:'071',rota:'Talatona → Centro',primeira:'07:00',freq:'35 min',ultima:'20:00',status:'operacional',veic:9},
+    {linha:'238',rota:'Sambizanga → Ingombota',primeira:'07:00',freq:'45 min',ultima:'20:00',status:'operacional',veic:7},
+  ],
+  Domingo:[
+    {linha:'112',rota:'Cacuaco → Mutamba',primeira:'07:00',freq:'30 min',ultima:'20:00',status:'operacional',veic:12},
+    {linha:'105',rota:'Kilamba → Patriota',primeira:'07:30',freq:'40 min',ultima:'19:30',status:'operacional',veic:10},
+    {linha:'071',rota:'Talatona → Centro',primeira:'08:00',freq:'60 min',ultima:'18:00',status:'operacional',veic:6},
+  ],
+};
+['Terça','Quarta','Quinta','Sexta'].forEach(d=>horariosData[d]=horariosData['Segunda']);
+
+const ocorrenciasData=[
+  {icon:'bi-exclamation-triangle-fill',cls:'oi-r',ttl:'Avaria no Motor — Veículo LD-33-77-GH',sub:'Linha 112 · Paragem Km 12 · Condutor contactado',time:'Hoje, 13h42',badge:'Crítica',bc:'ob-crit'},
+  {icon:'bi-clock-history',cls:'oi-y',ttl:'Atraso de 18 minutos — Linha 071',sub:'Tráfego intenso na Av. 4 de Fevereiro · Em rota alternativa',time:'Hoje, 12h10',badge:'Média',bc:'ob-med'},
+  {icon:'bi-chat-left-dots-fill',cls:'oi-b',ttl:'Reclamação de Passageiro — Sobrelotação',sub:'Linha 105 · Paragem Kilamba · Ticket #OCR-0892',time:'Hoje, 11h55',badge:'Info',bc:'ob-info'},
+  {icon:'bi-check-circle-fill',cls:'oi-g',ttl:'Ocorrência Resolvida — Avaria Linha 238',sub:'Veículo substituído · Serviço retomado normalmente',time:'Hoje, 10h30',badge:'Resolvida',bc:'ob-low'},
+  {icon:'bi-fuel-pump-fill',cls:'oi-y',ttl:'Alerta de Combustível — 6 Veículos',sub:'Abastecimento agendado para Depot Viana · 15h00',time:'Hoje, 09h15',badge:'Média',bc:'ob-med'},
+];
+
+let currentHTab='Segunda';
+let filterStatusCurrent='todos';
+let ocorCount=900;
+
+/* ════ RENDER LINHAS ════ */
+function renderLinhas(list){
+  const tipoBadge={bus:'<span class="lb lb-bus"><i class="bi bi-bus-front-fill me-1"></i>Autocarro</span>',mini:'<span class="lb lb-mini"><i class="bi bi-minecart me-1"></i>Mini</span>',noite:'<span class="lb lb-noite"><i class="bi bi-moon-stars-fill me-1"></i>Noite</span>'};
+  const sttMap={operacional:['sp-op','Operacional'],atraso:['sp-at','Com Atraso'],inativo:['sp-off','Suspenso']};
+  document.getElementById('linhas-list').innerHTML=(list||linhasData).map(l=>{
+    const [sc,sl]=sttMap[l.status]||sttMap['inativo'];
+    return`<div class="linha-row" onclick="showToast('Linha ${l.num}: ${l.nome}','r')">
+      <div class="linha-num ${l.status==='inativo'?'inativa':''}">${l.num}</div>
+      <div class="linha-info">
+        <div class="linha-nome">${l.nome}</div>
+        <div class="linha-rota"><i class="bi bi-arrow-right-short"></i>${l.rota}</div>
+        <div class="linha-badges">${l.tipo.map(t=>tipoBadge[t]||'').join('')}</div>
+      </div>
+      <div class="linha-meta">
+        <div class="lm-veiculos">${l.veiculos}</div>
+        <div class="lm-label">Veículos</div>
+        <div><span class="status-pill ${sc}"><span style="width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;margin-right:4px;"></span>${sl}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterLinhas(){
+  const q=document.getElementById('linha-search').value.toLowerCase();
+  let list=linhasData;
+  if(filterStatusCurrent!=='todos') list=list.filter(l=>l.status===filterStatusCurrent);
+  if(q) list=list.filter(l=>l.nome.toLowerCase().includes(q)||l.num.includes(q)||l.rota.toLowerCase().includes(q));
+  renderLinhas(list);
+}
+
+function filterStatus(f,btn){
+  filterStatusCurrent=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterLinhas();
+}
+
+/* ════ RENDER FROTA ════ */
+function renderFrota(){
+  const cols={ativo:'<span style="background:rgba(74,222,128,.12);color:#16a34a;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>Em Serviço</span>',manutencao:'<span style="background:rgba(250,204,21,.12);color:#b45309;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;">Manutenção</span>'};
+  document.getElementById('frota-cards').innerHTML=frotaData.map(v=>{
+    const manutCls=v.manut>75?'ok':v.manut>40?'warn':'';
+    return`<div class="col-md-6 col-lg-3">
+      <div class="frota-card">
+        <div class="frota-img">
+          <div class="bus-svg">🚌</div>
+          <div class="frota-plate">${v.placa}</div>
+        </div>
+        <div class="frota-body">
+          <div class="frota-modelo">${v.modelo}</div>
+          <div class="frota-cap">${v.tipo} · ${v.cap} lugares · ${cols[v.status]||''}</div>
+          <div class="frota-stats">
+            <div class="fs"><div class="fs-val">${(v.km/1000).toFixed(0)}k</div><div class="fs-lbl">Km Rodados</div></div>
+            <div class="fs"><div class="fs-val">${v.linha}</div><div class="fs-lbl">Linha Actual</div></div>
+          </div>
+          <div class="manut-bar">
+            <div class="mb-hdr"><span>Estado de Manutenção</span><span>${v.manut}%</span></div>
+            <div class="bar-track"><div class="bar-fill ${manutCls}" style="width:${v.manut}%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ════ RENDER HORÁRIOS ════ */
+function renderHorarios(dia){
+  const data=horariosData[dia]||horariosData['Segunda'];
+  const sttMap={operacional:'<span class="status-pill sp-op"><span style="width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;margin-right:4px;"></span>Operacional</span>',atraso:'<span class="status-pill sp-at"><span style="width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;margin-right:4px;"></span>Atraso</span>'};
+  document.getElementById('horario-tbody').innerHTML=data.map(h=>`<tr>
+    <td><b style="color:var(--r);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;">${h.linha}</b></td>
+    <td style="color:var(--txm)">${h.rota}</td>
+    <td><span class="hora-chip">${h.primeira}</span></td>
+    <td style="color:var(--txm)"><i class="bi bi-arrow-repeat me-1"></i>${h.freq}</td>
+    <td><span class="hora-chip">${h.ultima}</span></td>
+    <td>${sttMap[h.status]||''}</td>
+    <td><b style="color:var(--r)">${h.veic}</b></td>
+  </tr>`).join('');
+}
+
+function setHTab(dia,btn){
+  document.querySelectorAll('.htab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentHTab=dia;
+  renderHorarios(dia);
+}
+
+/* ════ RENDER OCORRÊNCIAS ════ */
+function renderOcorrencias(){
+  document.getElementById('ocor-list').innerHTML=ocorrenciasData.map(o=>`<div class="ocor-item">
+    <div class="ocor-icon ${o.cls}"><i class="bi ${o.icon}"></i></div>
+    <div style="flex:1"><div class="ocor-ttl">${o.ttl}</div><div class="ocor-sub">${o.sub}</div><div class="ocor-time"><i class="bi bi-clock me-1"></i>${o.time}</div></div>
+    <span class="ocor-badge ${o.bc}">${o.badge}</span>
+  </div>`).join('');
+}
+
+/* ════ RENDER PASSAGEIROS CHART ════ */
+function renderPassChart(){
+  const vals=[1.1,1.3,1.2,1.4,1.35,1.5,1.4,1.3,1.45,1.6,1.5,1.38,1.42,1.55];
+  const max=Math.max(...vals);
+  document.getElementById('pass-chart').innerHTML=vals.map((v,i)=>`<div class="pc" style="height:${Math.round(v/max*100)}%;${i===vals.length-1?'opacity:1;':''}"></div>`).join('');
+  const days=Array.from({length:14},(_,i)=>`${i+2}/06`);
+  document.getElementById('pass-labels').innerHTML=days.map((d,i)=>`<span style="font-size:.65rem;color:rgba(255,255,255,.5)">${i%3===0?d:''}</span>`).join('');
+}
+
+/* ════ REGISTAR OCORRÊNCIA ════ */
+function registarOcorrencia(){
+  const tipo=document.getElementById('ocor-tipo').value;
+  const veiculo=document.getElementById('ocor-veiculo').value||'Não especificado';
+  const desc=document.getElementById('ocor-desc').value;
+  if(!desc.trim()){showToast('Por favor descreva a ocorrência.','r');return;}
+  ocorCount++;
+  const num=`#OCR-${String(ocorCount).padStart(4,'0')}`;
+  document.getElementById('ticket-num').textContent=num;
+  document.getElementById('ticket-route').textContent=`${tipo} — ${veiculo}`;
+  document.getElementById('ticket-detail').textContent=`Registado às ${new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})} · Em análise`;
+  document.getElementById('ticket-preview').style.display='block';
+  document.getElementById('ocor-desc').value='';
+  document.getElementById('ocor-veiculo').value='';
+  showToast(`Ocorrência ${num} registada com sucesso!`,'g');
+}
+
+/* ════ MAP STOP CLICK ════ */
+function mapStopClick(name){showToast(`Paragem: ${name}`,'r');}
+
+/* ════ MODAL ════ */
+function openModal(){new bootstrap.Modal(document.getElementById('modal-login')).show();}
+function doLogin(){
+  bootstrap.Modal.getInstance(document.getElementById('modal-login')).hide();
+  showToast('Bem-vindo ao Painel Administrativo!','g');
+}
+
+/* ════ TOAST ════ */
+function showToast(msg,type='r'){
+  const t=document.getElementById('main-toast');
+  t.className=`toast align-items-center toast-${type}`;
+  document.getElementById('toast-msg').textContent=msg;
+  new bootstrap.Toast(t,{delay:3000}).show();
+}
+
+/* ════ LIVE COUNTER ANIMATION ════ */
+function animateLive(){
+  const el=document.getElementById('live-count');
+  if(!el) return;
+  const base=247;
+  setInterval(()=>{
+    const delta=Math.floor(Math.random()*5-2);
+    const cur=parseInt(el.textContent)||base;
+    el.textContent=Math.max(230,Math.min(260,cur+delta));
+  },3000);
+}
+
+/* ════ BUS ANIMATION ════ */
+function animateBuses(){
+  let pos1=270,dir1=1;
+  let pos2=460,dir2=-1;
+  setInterval(()=>{
+    pos1+=dir1*2;if(pos1>680||pos1<100) dir1*=-1;
+    pos2+=dir2*1.5;if(pos2>700||pos2<100) dir2*=-1;
+    const b1=document.getElementById('bus-anim-1');
+    const b2=document.getElementById('bus-anim-2');
+    if(b1){b1.setAttribute('transform',`translate(${pos1-270},0)`);}
+    if(b2){b2.setAttribute('transform',`translate(${pos2-460},0)`);}
+  },50);
+}
+
+/* ════ COUNTER ANIMATION ════ */
+function animateCounters(){
+  const targets=[{id:'s1',end:48},{id:'s2',end:312}];
+  targets.forEach(({id,end})=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    let cur=0;
+    const step=Math.ceil(end/60);
+    const t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t);}el.textContent=cur;},30);
+  });
+}
+
+/* ════ INIT ════ */
+renderLinhas();
+renderFrota();
+renderHorarios('Segunda');
+renderOcorrencias();
+renderPassChart();
+animateLive();
+animateBuses();
+setTimeout(animateCounters,500);
+
+/* smooth nav */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+/* active nav on scroll */
+window.addEventListener('scroll',()=>{
+  const secs=['inicio','linhas','frota','horarios','mapa','ocorrencias'];
+  let cur='inicio';
+  secs.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-100)cur=id;});
+  document.querySelectorAll('.nav-link').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+cur) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
